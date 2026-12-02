@@ -423,7 +423,6 @@ static int qcom_ipcc_remove(struct platform_device *pdev)
 	struct ipcc_protocol_data *proto_data = platform_get_drvdata(pdev);
 
 	unregister_syscore_ops(&msm_ipcc_pm_ops);
-	disable_irq_wake(proto_data->irq);
 	mbox_controller_unregister(&proto_data->mbox);
 	irq_domain_remove(proto_data->irq_domain);
 
